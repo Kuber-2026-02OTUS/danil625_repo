@@ -9,3 +9,17 @@ spec:
     image: nginx
     ports:
     - containerPort: 80
+  initContainers:
+  - name: my-app-init
+    image: busybox
+    command:
+    - wget
+    - "-O"
+    - "/init/index.html"
+    - http://example.com
+    volumeMounts:
+    - name: homework
+      mountPath: "/init"
+  volumes:
+  - name: homework
+    emptyDir: {}
